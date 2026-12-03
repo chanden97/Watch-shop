@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 export default function CategoryCard({ category }) {
   return (
     <Link
-      to={`/shop?type=${category.name}`}
+      to={`/shop?type=${encodeURIComponent(category.name)}`}
       className="category-card group"
     >
       <img
