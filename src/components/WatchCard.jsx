@@ -1,70 +1,103 @@
 import { Link } from "react-router-dom";
 import { useShop } from "../context/ShopContext";
+import { useToast } from "../context/ToastContext";
 
 export default function WatchCard({ watch }) {
+  const { notify } = useToast();
   const {
     addToCart,
     toggleWishlist,
     isInWishlist,
   } = useShop();
 
+  const handleAddToCart = () => {
+    const result = addToCart(watch);
+
+    if (!result.success) {
+      notify({
+        type: "error",
+        title: "Something went wrong.",
+        message: "Unable to add this product.",
+      });
+      return;
+    }
+
+    notify({
+      type: result.updated ? "info" : "success",
+      title: result.updated ? "Cart Updated!" : "Added to Cart!",
+      message: result.updated
+        ? "Item already in your cart. Quantity updated."
+        : "This watch has been added to your shopping cart successfully.",
+      product: watch,
+      actionLabel: "View Cart",
+      actionTo: "/cart",
+    });
+  };
+
+  const handleWishlistToggle = () => {
+    const result = toggleWishlist(watch);
+    notify({
+      type: "success",
+      title: result.added ? "Added to Wishlist!" : "Removed from Wishlist",
+      message: result.added
+        ? "This watch has been added to your wishlist."
+        : "This watch has been removed from your wishlist.",
+      product: watch,
+      actionLabel: "View Wishlist",
+      actionTo: "/wishlist",
+    });
+  };
+
   return (
-    <div className="group bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition">
-
-      <div className="relative bg-gray-100">
-
+    <div className="watch-card group">
+      <div className="relative overflow-hidden bg-[#463124]">
         <img
           src={watch.image}
           alt={watch.name}
-          className="w-full h-72 object-cover group-hover:scale-105 transition duration-500"
+          className="h-64 w-full object-contain p-5 transition duration-500 group-hover:scale-[1.04] sm:h-72"
         />
 
         <button
-          onClick={() => toggleWishlist(watch)}
-          className="absolute top-4 right-4 bg-white rounded-full w-10 h-10"
+          onClick={handleWishlistToggle}
+          className="wishlist-btn"
+          aria-label={isInWishlist(watch.id) ? "Remove from wishlist" : "Add to wishlist"}
         >
-          {isInWishlist(watch.id) ? "❤️" : "♡"}
+          {isInWishlist(watch.id) ? "♥" : "♡"}
         </button>
 
-        <span className="absolute top-4 left-4 bg-black text-white px-3 py-1 rounded-full text-xs">
+        <span className="type-tag">
           {watch.type}
         </span>
-
       </div>
 
       <div className="p-5">
-
-        <p className="text-gray-500 text-sm">
+        <p className="text-xs font-medium uppercase tracking-[0.18em] text-[#c4b08e]">
           {watch.brand}
         </p>
 
         <Link to={`/product/${watch.id}`}>
-          <h3 className="text-xl font-semibold mt-1 hover:underline">
+          <h3 className="mt-2 text-lg font-medium text-[#fff8ed] transition group-hover:text-[#e8c76a]">
             {watch.name}
           </h3>
         </Link>
 
-        <div className="flex justify-between items-center mt-4">
-
-          <span className="font-bold text-lg">
+        <div className="mt-4 flex items-center justify-between">
+          <span className="text-xl font-bold text-[#e8c76a]">
             ${watch.price.toLocaleString()}
           </span>
 
-          <span className="text-sm">
-            ⭐ {watch.rating}
+          <span className="rounded-full border border-[#d4af37]/20 bg-[#24160f] px-2.5 py-1 text-sm font-medium text-[#f1dfaf]">
+            <span className="text-[#d4af37]">★</span> {watch.rating}
           </span>
-
         </div>
 
         <button
-          onClick={() => addToCart(watch)}
-          className="w-full bg-black text-white py-3 rounded-full mt-5 hover:bg-gray-800 transition"
+          onClick={handleAddToCart}
+          className="mt-5 w-full rounded-full bg-[#d4af37] px-4 py-3 text-sm font-semibold text-[#24160f] transition duration-200 hover:bg-[#e8c76a] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#f1dfaf]"
         >
           Add to Cart
         </button>
-
       </div>
-
     </div>
   );
 }

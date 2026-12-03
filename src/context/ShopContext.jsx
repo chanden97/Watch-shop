@@ -6,7 +6,13 @@ export function ShopProvider({ children }) {
   const [cart, setCart] = useState([]);
   const [wishlist, setWishlist] = useState([]);
 
-  const addToCart = (watch) => {
+  const addToCart = (watch, quantity = 1) => {
+    if (!watch || !Number.isInteger(quantity) || quantity < 1) {
+      return { success: false, updated: false };
+    }
+
+    const updated = cart.some((item) => item.id === watch.id);
+
     setCart((current) => {
       const existing = current.find(
         (item) => item.id === watch.id
@@ -17,7 +23,7 @@ export function ShopProvider({ children }) {
           item.id === watch.id
             ? {
                 ...item,
-                quantity: item.quantity + 1,
+              quantity: item.quantity + quantity,
               }
             : item
         );
@@ -27,10 +33,12 @@ export function ShopProvider({ children }) {
         ...current,
         {
           ...watch,
-          quantity: 1,
+          quantity,
         },
       ];
     });
+
+    return { success: true, updated };
   };
 
   const removeFromCart = (id) => {
@@ -68,6 +76,8 @@ export function ShopProvider({ children }) {
   };
 
   const toggleWishlist = (watch) => {
+    const wasWishlisted = wishlist.some((item) => item.id === watch.id);
+
     setWishlist((current) => {
       const exists = current.some(
         (item) => item.id === watch.id
@@ -81,6 +91,8 @@ export function ShopProvider({ children }) {
 
       return [...current, watch];
     });
+
+    return { added: !wasWishlisted };
   };
 
   const isInWishlist = (id) => {

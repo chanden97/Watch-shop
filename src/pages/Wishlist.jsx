@@ -1,84 +1,52 @@
 import { Link } from "react-router-dom";
+import { Heart } from "lucide-react";
 import { useShop } from "../context/ShopContext";
+import ProductGrid from "../components/ProductGrid";
 
 export default function Wishlist() {
-  const {
-    wishlist,
-    toggleWishlist,
-  } = useShop();
+  const { wishlist } = useShop();
 
   return (
-    <section className="max-w-7xl mx-auto px-6 py-16">
+    <section className="store-section min-h-[60vh] text-[#fff8ed]">
+      <div className="section-shell py-12 sm:py-16">
+        <div className="mb-8 flex flex-col gap-4 sm:mb-10 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <p className="eyebrow">Saved pieces</p>
+            <h1 className="font-display text-4xl leading-tight sm:text-5xl">
+              My Favourites
+            </h1>
+          </div>
 
-      <h1 className="text-4xl font-bold mb-10">
-        My Wishlist ❤️
-      </h1>
-
-      {wishlist.length === 0 ? (
-
-        <div className="text-center py-20">
-          <p className="text-gray-500">
-            Your wishlist is empty.
-          </p>
+          <div className="inline-flex w-fit items-center gap-2 rounded-full border border-[#d4af37]/30 bg-[#38251b] px-4 py-2 text-sm text-[#e8d5a3]">
+            <Heart aria-hidden="true" size={16} className="text-[#e8c76a]" />
+            <span>
+              {wishlist.length} item{wishlist.length === 1 ? "" : "s"}
+            </span>
+          </div>
         </div>
 
-      ) : (
-
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-
-          {wishlist.map((watch) => (
-
-            <div
-              key={watch.id}
-              className="bg-white rounded-2xl overflow-hidden shadow"
-            >
-
-              <img
-                src={watch.image}
-                alt={watch.name}
-                className="w-full h-64 object-cover"
-              />
-
-              <div className="p-5">
-
-                <p className="text-gray-500">
-                  {watch.brand}
-                </p>
-
-                <h2 className="text-xl font-bold">
-                  {watch.name}
-                </h2>
-
-                <p className="font-bold mt-2">
-                  ${watch.price.toLocaleString()}
-                </p>
-
-                <Link
-                  to={`/product/${watch.id}`}
-                  className="block text-center bg-black text-white py-3 rounded-full mt-4"
-                >
-                  View Product
-                </Link>
-
-                <button
-                  onClick={() =>
-                    toggleWishlist(watch)
-                  }
-                  className="w-full text-red-500 mt-3"
-                >
-                  Remove
-                </button>
-
-              </div>
-
+        {wishlist.length === 0 ? (
+          <div className="rounded-3xl border border-dashed border-[#d4af37]/30 bg-[#2b1b14] px-5 py-14 text-center sm:px-8 sm:py-16">
+            <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full border border-[#d4af37]/25 bg-[#38251b] text-[#e8c76a]">
+              <Heart aria-hidden="true" size={25} />
             </div>
-
-          ))}
-
-        </div>
-
-      )}
-
+            <h2 className="font-display text-2xl text-[#fff8ed]">
+              Your favourites list is empty
+            </h2>
+            <p className="mx-auto mt-3 max-w-md text-sm leading-6 text-[#c4b08e]">
+              Save the watches you love and come back to them anytime.
+            </p>
+            <Link
+              to="/shop"
+              className="mt-6 inline-flex min-h-11 items-center justify-center rounded-full bg-[#d4af37] px-6 py-3 text-sm font-semibold text-[#24160f] transition hover:bg-[#e8c76a]"
+            >
+              Explore watches
+            </Link>
+          </div>
+        ) : (
+          <ProductGrid watches={wishlist} />
+        )}
+      </div>
     </section>
   );
 }

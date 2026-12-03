@@ -1,53 +1,62 @@
+import rolex1 from "../assets/watch/rolex/rolex1.png";
+import seikoAuto from "../assets/watch/seiko/images.jpg";
+import seikoMechanical from "../assets/watch/seiko/SSK003K-seiko-skx-sports-42.5mm.jpg";
+import tissotDress from "../assets/watch/tissot/tissot-t1274071105100_1.jpg";
+import casioDigital from "../assets/watch/casio/image.avif";
+import appleWatch from "../assets/watch/apple-watch/ap1.webp";
+import casioSports from "../assets/watch/casio/F-91WF-1A.avif";
+import omegaChrono from "../assets/watch/omega/om1.webp";
+
 const categories = [
   {
     id: 1,
     name: "Luxury",
-    image: "/images/rolex.jpg",
+    image: rolex1,
   },
   {
     id: 2,
     name: "Automatic",
-    image: "/images/seiko.jpg",
+    image: seikoAuto,
   },
   {
     id: 3,
     name: "Mechanical",
-    image: "/images/watch1.jpg",
+    image: seikoMechanical,
   },
   {
     id: 4,
     name: "Quartz",
-    image: "/images/tissot.jpg",
+    image: tissotDress,
   },
   {
     id: 5,
     name: "Digital",
-    image: "/images/casio.jpg",
+    image: casioDigital,
   },
   {
     id: 6,
     name: "Smart Watch",
-    image: "/images/apple-watch.jpg",
+    image: appleWatch,
   },
   {
     id: 7,
     name: "Sports",
-    image: "/images/watch2.jpg",
+    image: casioSports,
   },
   {
     id: 8,
     name: "Diving",
-    image: "/images/omega.jpg",
+    image: omegaChrono,
   },
   {
     id: 9,
     name: "Dress",
-    image: "/images/tissot.jpg",
+    image: tissotDress,
   },
   {
     id: 10,
     name: "Chronograph",
-    image: "/images/omega.jpg",
+    image: omegaChrono,
   },
 ];
 

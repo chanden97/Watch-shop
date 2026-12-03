@@ -1,3 +1,12 @@
+import rolex1 from "../assets/watch/rolex/rolex1.png";
+import omega1 from "../assets/watch/omega/om1.webp";
+import seikoAuto from "../assets/watch/seiko/images.jpg";
+import casioDigital from "../assets/watch/casio/image.avif";
+import tissotDress from "../assets/watch/tissot/tissot-t1274071105100_1.jpg";
+import appleWatch from "../assets/watch/apple-watch/ap1.webp";
+import seikoMechanical from "../assets/watch/seiko/SSK003K-seiko-skx-sports-42.5mm.jpg";
+import casioSports from "../assets/watch/casio/F-91WF-1A.avif";
+
 const watches = [
   {
     id: 1,
@@ -5,7 +14,7 @@ const watches = [
     brand: "Rolex",
     type: "Luxury",
     price: 8500,
-    image: "/images/rolex.jpg",
+    image: rolex1,
     rating: 4.9,
     description:
       "A timeless luxury watch designed with elegance and precision.",
@@ -21,7 +30,7 @@ const watches = [
     brand: "Omega",
     type: "Chronograph",
     price: 6200,
-    image: "/images/omega.jpg",
+    image: omega1,
     rating: 4.8,
     description:
       "A professional chronograph combining classic design and performance.",
@@ -37,7 +46,7 @@ const watches = [
     brand: "Seiko",
     type: "Automatic",
     price: 450,
-    image: "/images/seiko.jpg",
+    image: seikoAuto,
     rating: 4.7,
     description:
       "Beautiful automatic watch with Japanese craftsmanship.",
@@ -53,7 +62,7 @@ const watches = [
     brand: "Casio",
     type: "Digital",
     price: 150,
-    image: "/images/casio.jpg",
+    image: casioDigital,
     rating: 4.6,
     description:
       "Durable digital watch designed for sports and everyday use.",
@@ -69,7 +78,7 @@ const watches = [
     brand: "Tissot",
     type: "Dress",
     price: 750,
-    image: "/images/tissot.jpg",
+    image: tissotDress,
     rating: 4.7,
     description:
       "Elegant dress watch suitable for formal occasions.",
@@ -85,7 +94,7 @@ const watches = [
     brand: "Apple",
     type: "Smart Watch",
     price: 499,
-    image: "/images/apple-watch.jpg",
+    image: appleWatch,
     rating: 4.8,
     description:
       "Modern smartwatch with fitness and communication features.",
@@ -101,7 +110,7 @@ const watches = [
     brand: "Seiko",
     type: "Mechanical",
     price: 680,
-    image: "/images/watch1.jpg",
+    image: seikoMechanical,
     rating: 4.5,
     description:
       "Classic mechanical watch with a sophisticated appearance.",
@@ -117,7 +126,7 @@ const watches = [
     brand: "Casio",
     type: "Sports",
     price: 220,
-    image: "/images/watch2.jpg",
+    image: casioSports,
     rating: 4.5,
     description:
       "Sport-focused watch designed for active lifestyles.",

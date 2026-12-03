@@ -4,97 +4,98 @@ import { useShop } from "../context/ShopContext";
 export default function Checkout() {
   const { cartTotal } = useShop();
 
-  const handleOrder = (e) => {
-    e.preventDefault();
-
+  const handleOrder = (event) => {
+    event.preventDefault();
     alert("Order placed successfully! 🎉");
   };
 
   return (
-    <section className="max-w-5xl mx-auto px-6 py-16">
+    <section className="store-section min-h-[65vh] text-[#fff8ed]">
+      <div className="mx-auto max-w-5xl px-4 py-10 sm:px-6 sm:py-14">
+        <p className="eyebrow">Almost yours</p>
+        <h1 className="font-display mb-8 text-4xl leading-tight sm:mb-10 sm:text-5xl">
+          Checkout
+        </h1>
 
-      <h1 className="text-4xl font-bold mb-10">
-        Checkout
-      </h1>
-
-      <div className="grid md:grid-cols-2 gap-10">
-
-        <form
-          onSubmit={handleOrder}
-          className="bg-white p-7 rounded-2xl"
-        >
-
-          <h2 className="text-2xl font-bold mb-6">
-            Customer Information
-          </h2>
-
-          <div className="space-y-4">
-
-            <input
-              placeholder="Full Name"
-              className="w-full border rounded-xl px-4 py-3"
-              required
-            />
-
-            <input
-              placeholder="Email"
-              type="email"
-              className="w-full border rounded-xl px-4 py-3"
-              required
-            />
-
-            <input
-              placeholder="Phone"
-              className="w-full border rounded-xl px-4 py-3"
-              required
-            />
-
-            <input
-              placeholder="Address"
-              className="w-full border rounded-xl px-4 py-3"
-              required
-            />
-
-          </div>
-
-          <button
-            type="submit"
-            className="w-full bg-black text-white py-4 rounded-full mt-8 font-semibold"
+        <div className="grid items-start gap-6 md:grid-cols-[minmax(0,1.2fr)_minmax(260px,0.8fr)] md:gap-8">
+          <form
+            onSubmit={handleOrder}
+            className="min-w-0 rounded-2xl border border-[#d4af37]/20 bg-[#38251b] p-5 sm:p-7"
           >
-            Place Order
-          </button>
+            <h2 className="font-display mb-6 text-2xl text-[#e8c76a] sm:text-3xl">
+              Customer Information
+            </h2>
 
-        </form>
+            <div className="space-y-4">
+              <input
+                placeholder="Full Name"
+                aria-label="Full name"
+                autoComplete="name"
+                className="shop-control"
+                required
+              />
+              <input
+                placeholder="Email"
+                aria-label="Email"
+                type="email"
+                autoComplete="email"
+                className="shop-control"
+                required
+              />
+              <input
+                placeholder="Phone"
+                aria-label="Phone"
+                type="tel"
+                autoComplete="tel"
+                className="shop-control"
+                required
+              />
+              <input
+                placeholder="Address"
+                aria-label="Address"
+                autoComplete="street-address"
+                className="shop-control"
+                required
+              />
+            </div>
 
-        <div className="bg-black text-white p-7 rounded-2xl">
+            <button
+              type="submit"
+              className="mt-7 inline-flex min-h-12 w-full items-center justify-center rounded-full bg-[#d4af37] px-5 py-3 text-sm font-semibold text-[#24160f] transition hover:bg-[#e8c76a]"
+            >
+              Place Order
+            </button>
+          </form>
 
-          <h2 className="text-2xl font-bold">
-            Order Summary
-          </h2>
-
-          <div className="flex justify-between mt-8">
-
-            <span>
-              Total
-            </span>
-
-            <strong>
-              ${cartTotal.toLocaleString()}
-            </strong>
-
-          </div>
-
+          <aside className="rounded-2xl border border-[#d4af37]/20 bg-[#2b1b14] p-5 sm:p-7">
+            <h2 className="font-display text-2xl text-[#e8c76a]">
+              Order Summary
+            </h2>
+            <div className="mt-6 flex items-center justify-between gap-4 border-t border-[#d4af37]/20 pt-5 text-sm">
+              <span className="text-[#c4b08e]">Subtotal</span>
+              <strong className="tabular-nums text-[#fff8ed]">
+                ${cartTotal.toLocaleString()}
+              </strong>
+            </div>
+            <p className="mt-3 text-xs leading-5 text-[#a99a83]">
+              Shipping and any applicable discounts are confirmed before order completion.
+            </p>
+            <div className="mt-5 flex items-center justify-between gap-4 border-t border-[#d4af37]/20 pt-5">
+              <span className="font-semibold">Total</span>
+              <strong className="text-xl tabular-nums text-[#e8c76a]">
+                ${cartTotal.toLocaleString()}
+              </strong>
+            </div>
+          </aside>
         </div>
 
+        <Link
+          to="/shop"
+          className="mt-7 inline-flex min-h-11 items-center text-sm text-[#e8d5a3] underline decoration-[#d4af37]/40 underline-offset-4 transition hover:text-[#fff8ed]"
+        >
+          ← Continue Shopping
+        </Link>
       </div>
-
-      <Link
-        to="/shop"
-        className="inline-block mt-8 underline"
-      >
-        ← Continue Shopping
-      </Link>
-
     </section>
   );
 }

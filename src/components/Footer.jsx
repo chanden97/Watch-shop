@@ -1,15 +1,15 @@
 export default function Footer() {
   return (
-    <footer className="bg-black text-white mt-20">
+    <footer className="mt-12 border-t border-[#d4af37]/15 bg-[#2b1b14] text-[#fff8ed] sm:mt-16">
 
-      <div className="max-w-7xl mx-auto px-6 py-12 grid md:grid-cols-4 gap-8">
+      <div className="mx-auto grid max-w-7xl grid-cols-1 gap-8 px-5 py-10 sm:px-6 sm:py-12 md:grid-cols-2 xl:grid-cols-4 xl:px-8">
 
         <div>
-          <h2 className="text-2xl font-bold tracking-widest">
+          <h2 className="text-xl font-semibold tracking-[0.24em] sm:text-2xl">
             WATCHLY
           </h2>
 
-          <p className="text-gray-400 mt-4">
+          <p className="text-[#c4b08e] mt-4">
             Timeless watches for every moment.
           </p>
         </div>
@@ -19,15 +19,15 @@ export default function Footer() {
             Shop
           </h3>
 
-          <p className="text-gray-400">
+          <p className="text-[#c4b08e]">
             Luxury
           </p>
 
-          <p className="text-gray-400">
+          <p className="text-[#c4b08e]">
             Automatic
           </p>
 
-          <p className="text-gray-400">
+          <p className="text-[#c4b08e]">
             Sports
           </p>
         </div>
@@ -37,15 +37,15 @@ export default function Footer() {
             Support
           </h3>
 
-          <p className="text-gray-400">
+          <p className="text-[#c4b08e]">
             Contact Us
           </p>
 
-          <p className="text-gray-400">
+          <p className="text-[#c4b08e]">
             Shipping
           </p>
 
-          <p className="text-gray-400">
+          <p className="text-[#c4b08e]">
             Returns
           </p>
         </div>
@@ -55,22 +55,22 @@ export default function Footer() {
             Follow Us
           </h3>
 
-          <p className="text-gray-400">
+          <p className="text-[#c4b08e]">
             Facebook
           </p>
 
-          <p className="text-gray-400">
+          <p className="text-[#c4b08e]">
             Instagram
           </p>
 
-          <p className="text-gray-400">
+          <p className="text-[#c4b08e]">
             TikTok
           </p>
         </div>
 
       </div>
 
-      <div className="border-t border-gray-800 text-center py-5 text-gray-500">
+      <div className="border-t border-[#d4af37]/15 py-5 text-center text-sm text-[#a99a83]">
         © 2026 WATCHLY. All rights reserved.
       </div>
 

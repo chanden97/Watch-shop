@@ -1,21 +1,191 @@
 @import "tailwindcss";
 
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+:root {
+  --page-bg: #24160f;
+  --page-bg-strong: #2b1b14;
+  --surface: #38251b;
+  --card-border: rgba(212, 175, 55, 0.22);
+  --text: #fff8ed;
+  --muted: #a99a83;
+  --gold: #d4af37;
+  --gold-soft: #e8c76a;
+  --shadow: 0 25px 60px rgba(0, 0, 0, 0.22);
 }
 
 html {
   scroll-behavior: smooth;
 }
 
+@keyframes watchly-toast-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0.75rem, -0.5rem, 0);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
 body {
-  font-family: Arial, Helvetica, sans-serif;
-  background: #f8f8f8;
-  color: #111;
+  font-family: "Inter", "Segoe UI", Arial, sans-serif;
+  background: var(--page-bg);
+  color: var(--text);
+}
+
+main {
+  min-height: calc(100vh - 120px);
+}
+
+img {
+  display: block;
+  max-width: 100%;
 }
 
 button {
   cursor: pointer;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+.font-display {
+  font-family: "Playfair Display", Georgia, serif;
+}
+
+.font-body {
+  font-family: "Inter", "Segoe UI", Arial, sans-serif;
+}
+
+.hero-visual {
+  position: relative;
+  width: min(100%, 540px);
+}
+
+.hero-image-wrap {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(212, 175, 55, 0.22);
+  border-radius: 28px;
+  background: #38251b;
+  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.34);
+}
+
+.hero-image {
+  height: 560px;
+  width: 100%;
+  object-fit: cover;
+  filter: saturate(1.05) contrast(1.04);
+}
+
+.floating-badge {
+  position: absolute;
+  right: -10px;
+  bottom: 28px;
+  display: flex;
+  flex-direction: column;
+  padding: 1rem 1.2rem;
+  border: 1px solid rgba(212, 175, 55, 0.24);
+  border-radius: 20px;
+  background: rgba(43, 27, 20, 0.92);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+}
+
+.watch-card {
+  overflow: hidden;
+  border: 1px solid var(--card-border);
+  border-radius: 28px;
+  background: #38251b;
+  box-shadow: var(--shadow);
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.watch-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(212, 175, 55, 0.48);
+  box-shadow: 0 24px 55px rgba(0, 0, 0, 0.28), 0 0 24px rgba(212, 175, 55, 0.08);
+}
+
+.type-tag {
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+  border-radius: 9999px;
+  background: #d4af37;
+  color: #24160f;
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.45rem 0.7rem;
+}
+
+.wishlist-btn {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  display: inline-flex;
+  height: 2.5rem;
+  width: 2.5rem;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(212, 175, 55, 0.42);
+  border-radius: 9999px;
+  background: rgba(43, 27, 20, 0.92);
+  color: #e8c76a;
+  font-size: 1.1rem;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.wishlist-btn:hover {
+  transform: scale(1.05);
+  background: #463124;
+}
+
+.shop-control {
+  width: 100%;
+  min-width: 0;
+  border: 1px solid rgba(212, 175, 55, 0.24);
+  border-radius: 14px;
+  background-color: #24160f;
+  padding: 0.85rem 1rem;
+  color: #fff8ed;
+  font-size: 0.9rem;
+  line-height: 1.4;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.shop-control::placeholder {
+  color: #a99a83;
+}
+
+.shop-control:focus {
+  border-color: rgba(212, 175, 55, 0.72);
+  background-color: #2b1b14;
+  box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.1);
+}
+
+.shop-control option {
+  background: #2b1b14;
+  color: #fff8ed;
+}
+
+@media (max-width: 768px) {
+  .hero-image {
+    height: 420px;
+  }
+
+  .floating-badge {
+    right: 12px;
+    bottom: 16px;
+  }
 }
