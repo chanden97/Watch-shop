@@ -163,6 +163,7 @@ import Checkout from "./pages/Checkout";
 import Login from "./pages/Login";
 import Register from "./pages/Register";
 import Profile from "./pages/Profile";
+import Contact from "./pages/Contact";
 
 function App() {
   return (
@@ -215,6 +216,11 @@ function App() {
           <Route
             path="/profile"
             element={<Profile />}
+          />
+
+          <Route
+            path="/contact"
+            element={<Contact />}
           />
 
         </Routes>

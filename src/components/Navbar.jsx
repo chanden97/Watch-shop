@@ -49,6 +49,7 @@ export default function Navbar() {
           <NavLink to="/cart" className={linkClass}>
             Cart <CountBadge>{cartCount}</CountBadge>
           </NavLink>
+          <NavLink to="/contact" className={linkClass}>Contact Us</NavLink>
         </div>
 
         <div className="hidden shrink-0 items-center gap-3 lg:flex">
@@ -112,6 +113,9 @@ export default function Navbar() {
             </NavLink>
             <NavLink to="/cart" onClick={closeMenu} className={linkClass}>
               Cart <CountBadge>{cartCount}</CountBadge>
+            </NavLink>
+            <NavLink to="/contact" onClick={closeMenu} className={linkClass}>
+              Contact Us
             </NavLink>
             <Link
               to="/shop"
