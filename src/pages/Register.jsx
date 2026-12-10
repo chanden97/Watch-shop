@@ -1,14 +1,20 @@
-import { useState } from "react";
-import { Link } from "react-router-dom";
+import { useRef, useState } from "react";
+import { Link, Navigate, useNavigate } from "react-router-dom";
 import {
+  Camera,
   Eye,
   EyeOff,
   LockKeyhole,
   Mail,
   Phone,
+  Trash2,
   UserRound,
 } from "lucide-react";
 import watchImage from "../assets/watch/rolex/rolex1.png";
+import UserAvatar from "../components/UserAvatar";
+import { useAuth } from "../context/AuthContext";
+import { useToast } from "../context/ToastContext";
+import { processProfileImageFile } from "../utils/profileImage";
 
 const initialForm = {
   fullName: "",
@@ -103,7 +109,14 @@ function PasswordInput({
 }
 
 export default function Register() {
+  const { isAuthenticated, register } = useAuth();
+  const { notify } = useToast();
+  const navigate = useNavigate();
+  const fileInputRef = useRef(null);
+
   const [form, setForm] = useState(initialForm);
+  const [profilePicture, setProfilePicture] = useState("");
+  const [pictureError, setPictureError] = useState("");
   const [errors, setErrors] = useState({});
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
@@ -111,10 +124,28 @@ export default function Register() {
   const [notification, setNotification] = useState(null);
   const passwordStrength = getPasswordStrength(form.password);
 
+  if (isAuthenticated) {
+    return <Navigate to="/profile" replace />;
+  }
+
   const updateField = (name, value) => {
     setForm((current) => ({ ...current, [name]: value }));
     setErrors((current) => ({ ...current, [name]: "" }));
     setNotification(null);
+  };
+
+  const handlePictureChange = async (event) => {
+    const file = event.target.files?.[0];
+    event.target.value = "";
+    if (!file) return;
+
+    setPictureError("");
+    try {
+      const dataUrl = await processProfileImageFile(file);
+      setProfilePicture(dataUrl);
+    } catch (error) {
+      setPictureError(error.message || "Could not load selected picture.");
+    }
   };
 
   const handleSubmit = async (event) => {
@@ -150,13 +181,31 @@ export default function Register() {
     }
 
     setIsSubmitting(true);
-    await new Promise((resolve) => setTimeout(resolve, 500));
-    setIsSubmitting(false);
-    setNotification({
-      type: "info",
-      message:
-        "Registration is not connected to an authentication service yet. No account was created.",
+    await new Promise((resolve) => setTimeout(resolve, 450));
+    const result = register({
+      fullName: form.fullName,
+      email: form.email,
+      phone: form.phone,
+      password: form.password,
+      profilePicture,
     });
+    setIsSubmitting(false);
+
+    if (!result.success) {
+      setNotification({
+        type: "error",
+        message: result.error || "Unable to create account.",
+      });
+      return;
+    }
+
+    notify({
+      type: "success",
+      title: `Welcome, ${result.user.fullName}`,
+      message: "Your WATCHLY account and profile have been created.",
+    });
+
+    navigate("/profile", { replace: true });
   };
 
   const textInputClass =
@@ -219,6 +268,54 @@ export default function Register() {
             </div>
 
             <div className="space-y-4">
+              <div className="flex items-center gap-4 rounded-2xl border border-[#e8d5a3]/15 bg-[#180f0b]/45 p-3.5">
+                <UserAvatar
+                  src={profilePicture}
+                  name={form.fullName}
+                  email={form.email}
+                  sizeClass="h-14 w-14 text-base"
+                />
+                <div className="min-w-0 flex-1">
+                  <p className="text-sm font-medium text-[#f4ead5]">
+                    Profile picture (optional)
+                  </p>
+                  <p className="mt-0.5 text-xs text-[#e8d5a3]/60">
+                    JPG, PNG, or WebP. You can change it anytime.
+                  </p>
+                  {pictureError && (
+                    <p className="mt-1 text-xs text-red-200">{pictureError}</p>
+                  )}
+                </div>
+                <input
+                  ref={fileInputRef}
+                  type="file"
+                  accept="image/*"
+                  onChange={handlePictureChange}
+                  className="hidden"
+                  aria-label="Choose profile picture"
+                />
+                <div className="flex shrink-0 items-center gap-1.5">
+                  <button
+                    type="button"
+                    onClick={() => fileInputRef.current?.click()}
+                    className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-[#d4af37]/45 bg-[#d4af37]/10 px-3 text-xs font-medium text-[#e8d5a3] transition hover:bg-[#d4af37]/20 hover:text-white"
+                  >
+                    <Camera aria-hidden="true" size={14} />
+                    {profilePicture ? "Change" : "Select"}
+                  </button>
+                  {profilePicture && (
+                    <button
+                      type="button"
+                      onClick={() => setProfilePicture("")}
+                      aria-label="Remove selected picture"
+                      className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-white/10 text-[#e8d5a3]/65 transition hover:border-red-300/30 hover:bg-red-950/30 hover:text-red-200"
+                    >
+                      <Trash2 aria-hidden="true" size={14} />
+                    </button>
+                  )}
+                </div>
+              </div>
+
               <FormField
                 id="register-name"
                 label="Full name"

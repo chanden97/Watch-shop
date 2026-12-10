@@ -1,16 +1,27 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, Navigate, useLocation, useNavigate } from "react-router-dom";
 import { Eye, EyeOff, LockKeyhole, Mail } from "lucide-react";
 import watchImage from "../assets/watch/rolex/rolex1.png";
+import { useAuth } from "../context/AuthContext";
+import { useToast } from "../context/ToastContext";
 
 export default function Login() {
+  const { isAuthenticated, login } = useAuth();
+  const { notify } = useToast();
+  const navigate = useNavigate();
+  const location = useLocation();
+
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [rememberMe, setRememberMe] = useState(false);
+  const [rememberMe, setRememberMe] = useState(true);
   const [showPassword, setShowPassword] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [message, setMessage] = useState("");
   const [messageType, setMessageType] = useState("error");
+
+  if (isAuthenticated) {
+    return <Navigate to={location.state?.from || "/profile"} replace />;
+  }
 
   const handleSubmit = async (event) => {
     event.preventDefault();
@@ -29,10 +40,25 @@ export default function Login() {
     }
 
     setIsSubmitting(true);
-    await new Promise((resolve) => setTimeout(resolve, 650));
+    await new Promise((resolve) => setTimeout(resolve, 450));
+    const result = login({ email, password, rememberMe });
     setIsSubmitting(false);
-    setMessageType("info");
-    setMessage("Sign-in is not connected yet. Your details were not sent.");
+
+    if (!result.success) {
+      setMessageType("error");
+      setMessage(result.error || "Unable to sign in. Please try again.");
+      return;
+    }
+
+    notify({
+      type: "success",
+      title: `Welcome, ${result.user.fullName}`,
+      message: result.user.profilePicture
+        ? "Signed in to your WATCHLY profile."
+        : "Your profile is ready. Select a picture to personalize it.",
+    });
+
+    navigate(location.state?.from || "/profile", { replace: true });
   };
 
   const handleForgotPassword = () => {

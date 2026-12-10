@@ -1,7 +1,9 @@
 import { Link } from "react-router-dom";
+import { useAuth } from "../context/AuthContext";
 import { useShop } from "../context/ShopContext";
 
 export default function Checkout() {
+  const { user } = useAuth();
   const { cartTotal } = useShop();
 
   const handleOrder = (event) => {
@@ -19,6 +21,7 @@ export default function Checkout() {
 
         <div className="grid items-start gap-6 md:grid-cols-[minmax(0,1.2fr)_minmax(260px,0.8fr)] md:gap-8">
           <form
+            key={user?.id || "guest"}
             onSubmit={handleOrder}
             className="min-w-0 rounded-2xl border border-[#d4af37]/20 bg-[#38251b] p-5 sm:p-7"
           >
@@ -31,6 +34,7 @@ export default function Checkout() {
                 placeholder="Full Name"
                 aria-label="Full name"
                 autoComplete="name"
+                defaultValue={user?.fullName || ""}
                 className="shop-control"
                 required
               />
@@ -39,6 +43,7 @@ export default function Checkout() {
                 aria-label="Email"
                 type="email"
                 autoComplete="email"
+                defaultValue={user?.email || ""}
                 className="shop-control"
                 required
               />
@@ -47,6 +52,7 @@ export default function Checkout() {
                 aria-label="Phone"
                 type="tel"
                 autoComplete="tel"
+                defaultValue={user?.phone || ""}
                 className="shop-control"
                 required
               />
@@ -54,6 +60,7 @@ export default function Checkout() {
                 placeholder="Address"
                 aria-label="Address"
                 autoComplete="street-address"
+                defaultValue={user?.address || ""}
                 className="shop-control"
                 required
               />

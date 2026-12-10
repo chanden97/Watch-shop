@@ -1,7 +1,9 @@
 import { useState } from "react";
 import { Link, NavLink } from "react-router-dom";
 import { Menu, X } from "lucide-react";
+import { useAuth } from "../context/AuthContext";
 import { useShop } from "../context/ShopContext";
+import UserAvatar from "./UserAvatar";
 
 const linkClass = ({ isActive }) =>
   `inline-flex min-h-11 items-center gap-2 text-sm font-medium transition-colors ${
@@ -17,6 +19,7 @@ function CountBadge({ children }) {
 }
 
 export default function Navbar() {
+  const { user } = useAuth();
   const { cartCount, wishlist } = useShop();
   const [menuOpen, setMenuOpen] = useState(false);
   const closeMenu = () => setMenuOpen(false);
@@ -55,12 +58,27 @@ export default function Navbar() {
           >
             Explore
           </Link>
-          <Link
-            to="/login"
-            className="inline-flex min-h-11 items-center justify-center rounded-full bg-[#e8c76a] px-5 py-2 text-sm font-semibold text-[#24160f] transition-colors hover:bg-[#f1dfaf]"
-          >
-            Login
-          </Link>
+          {user ? (
+            <Link
+              to="/profile"
+              className="inline-flex min-h-11 items-center gap-2.5 rounded-full border border-[#d4af37]/45 bg-[#2b1b14]/90 py-1.5 pl-1.5 pr-4 text-sm font-medium text-[#fff8ed] transition-colors hover:border-[#e8c76a] hover:bg-[#38251b]"
+            >
+              <UserAvatar
+                src={user.profilePicture}
+                name={user.fullName}
+                email={user.email}
+                sizeClass="h-8 w-8 text-xs"
+              />
+              <span className="max-w-28 truncate">{user.fullName}</span>
+            </Link>
+          ) : (
+            <Link
+              to="/login"
+              className="inline-flex min-h-11 items-center justify-center rounded-full bg-[#e8c76a] px-5 py-2 text-sm font-semibold text-[#24160f] transition-colors hover:bg-[#f1dfaf]"
+            >
+              Login
+            </Link>
+          )}
         </div>
 
         <button
@@ -102,13 +120,29 @@ export default function Navbar() {
             >
               Explore
             </Link>
-            <Link
-              to="/login"
-              onClick={closeMenu}
-              className="my-1 inline-flex min-h-10 items-center justify-center rounded-full bg-[#e8c76a] px-4 text-sm font-semibold text-[#24160f] transition-colors hover:bg-[#f1dfaf]"
-            >
-              Login
-            </Link>
+            {user ? (
+              <Link
+                to="/profile"
+                onClick={closeMenu}
+                className="my-1 inline-flex min-h-10 items-center justify-center gap-2 rounded-full border border-[#d4af37]/45 bg-[#2b1b14] px-3 py-1 text-sm font-medium text-[#fff8ed] transition-colors hover:border-[#e8c76a] hover:bg-[#38251b]"
+              >
+                <UserAvatar
+                  src={user.profilePicture}
+                  name={user.fullName}
+                  email={user.email}
+                  sizeClass="h-6 w-6 text-[10px]"
+                />
+                <span className="truncate">{user.fullName}</span>
+              </Link>
+            ) : (
+              <Link
+                to="/login"
+                onClick={closeMenu}
+                className="my-1 inline-flex min-h-10 items-center justify-center rounded-full bg-[#e8c76a] px-4 text-sm font-semibold text-[#24160f] transition-colors hover:bg-[#f1dfaf]"
+              >
+                Login
+              </Link>
+            )}
           </div>
         )}
       </div>
