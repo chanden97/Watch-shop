@@ -390,32 +390,6 @@ export default function Profile() {
 
               <div>
                 <label
-                  htmlFor="profile-phone"
-                  className="mb-2 block text-sm font-medium text-[#f4ead5]"
-                >
-                  Phone number
-                </label>
-                <div className="relative">
-                  <Phone
-                    aria-hidden="true"
-                    size={18}
-                    className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-[#e8d5a3]/45"
-                  />
-                  <input
-                    id="profile-phone"
-                    type="tel"
-                    value={phone}
-                    onChange={(event) =>
-                      updateDraftField("phone", event.target.value)
-                    }
-                    placeholder="+1 (555) 000-0000"
-                    className="h-12 w-full rounded-xl border border-[#e8d5a3]/20 bg-[#180f0b]/55 pl-11 pr-4 text-sm text-[#fffaf0] outline-none transition placeholder:text-[#e8d5a3]/35 focus:border-[#d4af37]/75 focus:bg-[#180f0b]/75 focus:ring-4 focus:ring-[#d4af37]/10"
-                  />
-                </div>
-              </div>
-
-              <div>
-                <label
                   htmlFor="profile-address"
                   className="mb-2 block text-sm font-medium text-[#f4ead5]"
                 >

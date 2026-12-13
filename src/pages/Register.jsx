@@ -6,7 +6,6 @@ import {
   EyeOff,
   LockKeyhole,
   Mail,
-  Phone,
   Trash2,
   UserRound,
 } from "lucide-react";
@@ -19,7 +18,6 @@ import { processProfileImageFile } from "../utils/profileImage";
 const initialForm = {
   fullName: "",
   email: "",
-  phone: "",
   password: "",
   confirmPassword: "",
   acceptedTerms: false,
@@ -185,7 +183,6 @@ export default function Register() {
     const result = register({
       fullName: form.fullName,
       email: form.email,
-      phone: form.phone,
       password: form.password,
       profilePicture,
     });
@@ -356,22 +353,6 @@ export default function Register() {
                   aria-describedby={
                     errors.email ? "register-email-error" : undefined
                   }
-                  className={textInputClass}
-                />
-              </FormField>
-
-              <FormField
-                id="register-phone"
-                label="Phone number (optional)"
-                icon={Phone}
-              >
-                <input
-                  id="register-phone"
-                  type="tel"
-                  autoComplete="tel"
-                  value={form.phone}
-                  onChange={(event) => updateField("phone", event.target.value)}
-                  placeholder="+1 (555) 000-0000"
                   className={textInputClass}
                 />
               </FormField>
