@@ -10,7 +10,6 @@ import {
 import { Link } from "react-router-dom";
 import { useToast } from "../context/ToastContext";
 import contactBanner from "../assets/watch/casio/contactpic/contact-banner.jpg";
-import contactHero from "../assets/watch/casio/contactpic/cc44b475a5d76650cc52b2a7cf317ec2.jpg";
 
 const initialForm = {
   name: "",
@@ -123,40 +122,6 @@ export default function Contact() {
 
   return (
     <>
-      <section className="relative isolate flex min-h-[360px] items-center overflow-hidden border-b border-[#C9A45C]/20 px-4 py-14 sm:px-6 md:min-h-[460px]">
-        <img
-          src={contactHero}
-          alt=""
-          aria-hidden="true"
-          className="absolute inset-0 -z-20 h-full w-full object-cover object-[center_43%]"
-        />
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 -z-10 bg-gradient-to-r from-[#24160f]/95 via-[#24160f]/78 to-[#24160f]/30"
-        />
-        <div className="mx-auto w-full max-w-7xl">
-          <div className="max-w-2xl">
-            <p className="mb-4 text-xs font-semibold uppercase tracking-[0.3em] text-[#E5BD75]">
-              WATCHLY client care
-            </p>
-            <h1 className="font-display text-5xl font-semibold leading-[1.05] tracking-tight text-white sm:text-6xl md:text-7xl">
-              Contact <span className="text-[#C9A45C]">Us</span>
-            </h1>
-            <p className="mt-5 max-w-xl text-base leading-7 text-[#E1E1E1] sm:text-lg">
-              We&apos;re here to help. Feel free to reach out anytime, we&apos;d
-              love to hear from you.
-            </p>
-            <a
-              href="#contact-form"
-              className="mt-7 inline-flex min-h-11 items-center gap-2 rounded-full border border-[#C9A45C] px-6 py-2.5 text-sm font-semibold text-[#E5BD75] transition-all hover:bg-[#C9A45C] hover:text-[#24160f] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E5BD75]"
-            >
-              Let&apos;s Talk
-              <ArrowUpRight aria-hidden="true" size={16} />
-            </a>
-          </div>
-        </div>
-      </section>
-
       <section
         id="contact-form"
         className="scroll-mt-24 bg-[#24160f] px-4 py-12 sm:px-6 md:py-16"
