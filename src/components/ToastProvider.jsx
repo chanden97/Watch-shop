@@ -20,7 +20,7 @@ function ToastViewport({ toast, isLeaving, onDismiss }) {
         role="status"
         aria-live={isError ? "assertive" : "polite"}
         aria-atomic="true"
-        className={`pointer-events-auto w-full max-w-md rounded-2xl border border-[#d4af37]/[0.35] bg-[#38251b] p-4 text-[#fff8ed] shadow-[0_20px_60px_rgba(0,0,0,0.42)] transition-[opacity,transform] duration-200 sm:p-5 ${
+        className={`pointer-events-auto w-full max-w-md rounded-2xl border border-[var(--border-accent)]/[0.35] bg-[var(--card-bg)] p-4 text-[var(--text-primary)] shadow-[0_20px_60px_rgba(0,0,0,0.42)] transition-[opacity,transform] duration-200 sm:p-5 ${
           isLeaving
             ? "-translate-y-2 opacity-0"
             : "animate-[watchly-toast-in_280ms_ease-out_both] opacity-100"
@@ -31,17 +31,17 @@ function ToastViewport({ toast, isLeaving, onDismiss }) {
             className={`mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-full ${
               isError
                 ? "bg-red-300/10 text-[#f0b5a7]"
-                : "bg-[#d4af37]/15 text-[#e8c76a]"
+                : "bg-[var(--accent)]/15 text-[var(--accent-text)]"
             }`}
           >
             <Icon aria-hidden="true" size={19} strokeWidth={2.2} />
           </div>
 
           <div className="min-w-0 flex-1">
-            <h2 className="pr-7 text-sm font-semibold leading-5 text-[#fff8ed]">
+            <h2 className="pr-7 text-sm font-semibold leading-5 text-[var(--text-primary)]">
               {toast.title}
             </h2>
-            <p className="mt-1 text-sm leading-5 text-[#c4b08e]">
+            <p className="mt-1 text-sm leading-5 text-[var(--text-secondary)]">
               {toast.message}
             </p>
 
@@ -51,10 +51,10 @@ function ToastViewport({ toast, isLeaving, onDismiss }) {
                   <img
                     src={toast.product.image}
                     alt=""
-                    className="h-12 w-12 shrink-0 rounded-lg border border-[#d4af37]/20 bg-[#463124] object-contain p-1"
+                    className="h-12 w-12 shrink-0 rounded-lg border border-[var(--border-accent)]/20 bg-[var(--card-bg)] object-contain p-1"
                   />
                 )}
-                <p className="truncate text-sm font-medium text-[#e8c76a]">
+                <p className="truncate text-sm font-medium text-[var(--accent-text)]">
                   {toast.product.name}
                 </p>
               </div>
@@ -64,7 +64,7 @@ function ToastViewport({ toast, isLeaving, onDismiss }) {
               <Link
                 to={toast.actionTo}
                 onClick={onDismiss}
-                className="mt-3 inline-flex min-h-9 items-center rounded-full border border-[#d4af37]/45 px-4 py-1.5 text-xs font-semibold text-[#e8c76a] transition-colors hover:bg-[#d4af37]/10 hover:text-[#fff8ed] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e8c76a]"
+                className="mt-3 inline-flex min-h-9 items-center rounded-full border border-[var(--border-accent)]/45 px-4 py-1.5 text-xs font-semibold text-[var(--accent-text)] transition-colors hover:bg-[var(--accent)]/10 hover:text-[var(--text-primary)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--border-accent)]"
               >
                 {toast.actionLabel}
               </Link>
@@ -75,7 +75,7 @@ function ToastViewport({ toast, isLeaving, onDismiss }) {
             type="button"
             onClick={onDismiss}
             aria-label="Dismiss notification"
-            className="-mr-1 -mt-1 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-[#c4b08e] transition-colors hover:bg-[#463124] hover:text-[#fff8ed] focus-visible:outline-2 focus-visible:outline-[#e8c76a]"
+            className="-mr-1 -mt-1 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-[var(--text-secondary)] transition-colors hover:bg-[var(--card-bg)] hover:text-[var(--text-primary)] focus-visible:outline-2 focus-visible:outline-[var(--border-accent)]"
           >
             <X aria-hidden="true" size={17} />
           </button>

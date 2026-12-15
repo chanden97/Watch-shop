@@ -164,10 +164,10 @@ export default function Shop() {
       <div className="section-shell py-12 md:py-16">
         <div className="mb-8 md:mb-10">
           <p className="eyebrow">The WATCHLY collection</p>
-          <h1 className="font-display text-4xl leading-tight text-[#fff8ed] sm:text-5xl">
+          <h1 className="font-display text-4xl leading-tight text-[var(--text-primary)] sm:text-5xl">
             {heading}
           </h1>
-          <p className="mt-3 max-w-2xl text-base leading-7 text-[#c4b08e]">
+          <p className="mt-3 max-w-2xl text-base leading-7 text-[var(--text-secondary)]">
             Explore curated timepieces by brand, category, and price—crafted for
             enduring style and everyday precision.
           </p>
@@ -188,10 +188,10 @@ export default function Shop() {
           totalCount={watches.length}
         />
 
-        <div className="mb-6 rounded-2xl border border-[#d4af37]/20 bg-[#38251b] p-4 shadow-[0_16px_40px_rgba(0,0,0,0.18)] sm:p-5">
+        <div className="mb-6 rounded-2xl border border-[var(--border-accent)]/20 bg-[var(--card-bg)] p-4 shadow-[0_16px_40px_rgba(0,0,0,0.18)] sm:p-5">
           <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-            <span className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-[#e8d5a3]">
-              <SlidersHorizontal aria-hidden="true" size={14} className="text-[#d4af37]" />
+            <span className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-[var(--text-soft)]">
+              <SlidersHorizontal aria-hidden="true" size={14} className="text-[var(--accent-text)]" />
               Search &amp; Filter
             </span>
 
@@ -199,7 +199,7 @@ export default function Shop() {
               <button
                 type="button"
                 onClick={resetFilters}
-                className="inline-flex items-center gap-1.5 text-xs font-medium text-[#e8c76a] transition hover:text-[#fff8ed]"
+                className="inline-flex items-center gap-1.5 text-xs font-medium text-[var(--accent-text)] transition hover:text-[var(--text-primary)]"
               >
                 <RotateCcw aria-hidden="true" size={13} />
                 Reset all
@@ -212,7 +212,7 @@ export default function Shop() {
               <Search
                 aria-hidden="true"
                 size={16}
-                className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-[#a99a83]"
+                className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-[var(--text-secondary)]"
               />
               <input
                 type="search"
@@ -227,7 +227,7 @@ export default function Shop() {
                   type="button"
                   onClick={() => updateParam("q", "", "")}
                   aria-label="Clear search"
-                  className="absolute right-2.5 top-1/2 inline-flex h-6 w-6 -translate-y-1/2 items-center justify-center rounded-full text-[#a99a83] transition hover:bg-[#38251b] hover:text-[#fff8ed]"
+                  className="absolute right-2.5 top-1/2 inline-flex h-6 w-6 -translate-y-1/2 items-center justify-center rounded-full text-[var(--text-secondary)] transition hover:bg-[var(--card-bg)] hover:text-[var(--text-primary)]"
                 >
                   <X aria-hidden="true" size={14} />
                 </button>
@@ -299,9 +299,9 @@ export default function Shop() {
         </div>
 
         <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
-          <p className="text-sm text-[#c4b08e]" aria-live="polite">
+          <p className="text-sm text-[var(--text-secondary)]" aria-live="polite">
             Showing{" "}
-            <span className="font-semibold text-[#e8c76a]">
+            <span className="font-semibold text-[var(--accent-text)]">
               {sortedWatches.length}
             </span>{" "}
             of {watches.length}{" "}
@@ -315,10 +315,10 @@ export default function Shop() {
                   key={filter.key}
                   type="button"
                   onClick={filter.onRemove}
-                  className="inline-flex items-center gap-1.5 rounded-full border border-[#d4af37]/35 bg-[#2b1b14] px-3 py-1 text-xs font-medium text-[#f1dfaf] transition hover:border-[#d4af37] hover:bg-[#38251b]"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-accent)]/35 bg-[var(--card-bg)] px-3 py-1 text-xs font-medium text-[var(--text-soft)] transition hover:border-[var(--border-accent)] hover:bg-[var(--card-bg)]"
                 >
                   <span>{filter.label}</span>
-                  <X aria-hidden="true" size={13} className="text-[#d4af37]" />
+                  <X aria-hidden="true" size={13} className="text-[var(--accent-text)]" />
                 </button>
               ))}
             </div>
@@ -328,18 +328,18 @@ export default function Shop() {
         {sortedWatches.length > 0 ? (
           <ProductGrid watches={sortedWatches} />
         ) : (
-          <div className="rounded-2xl border border-dashed border-[#d4af37]/30 bg-[#2b1b14] px-5 py-16 text-center">
-            <h2 className="font-display text-2xl text-[#fff8ed]">
+          <div className="rounded-2xl border border-dashed border-[var(--border-accent)]/30 bg-[var(--card-bg)] px-5 py-16 text-center">
+            <h2 className="font-display text-2xl text-[var(--text-primary)]">
               No watches found
             </h2>
-            <p className="mt-2 text-sm text-[#c4b08e]">
+            <p className="mt-2 text-sm text-[var(--text-secondary)]">
               Try a different search term or adjust your brand, type, and price
               filters.
             </p>
             <button
               type="button"
               onClick={resetFilters}
-              className="mt-6 inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-[#d4af37] px-6 py-2.5 text-sm font-semibold text-[#24160f] transition hover:bg-[#e8c76a]"
+              className="mt-6 inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-[var(--accent)] px-6 py-2.5 text-sm font-semibold text-[var(--text-on-accent)] transition hover:bg-[var(--accent)]"
             >
               <RotateCcw aria-hidden="true" size={15} />
               Reset all filters

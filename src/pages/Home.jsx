@@ -30,7 +30,7 @@ export default function Home() {
     <>
       <Hero />
 
-      <section className="store-section-alt border-y border-[#d4af37]/10 py-12 md:py-14">
+      <section className="store-section-alt border-y border-[var(--border-accent)]/10 py-12 md:py-14">
         <div className="section-shell">
           <div className="feature-strip !mt-0">
             {highlights.map((item) => {
@@ -63,7 +63,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="store-section-alt border-y border-[#d4af37]/10 py-14 md:py-20">
+      <section className="store-section-alt border-y border-[var(--border-accent)]/10 py-14 md:py-20">
         <div className="section-shell">
           <div className="section-header">
             <p className="eyebrow">Our selection</p>

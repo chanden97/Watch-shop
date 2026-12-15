@@ -149,17 +149,17 @@ export default function Profile() {
     : "Today";
 
   return (
-    <section className="relative isolate min-h-[calc(100vh-120px)] overflow-hidden bg-[radial-gradient(ellipse_at_15%_15%,rgba(212,175,55,0.12),transparent_36%),radial-gradient(ellipse_at_85%_85%,rgba(93,56,35,0.42),transparent_42%),linear-gradient(135deg,#1b100c_0%,#24160f_52%,#180f0b_100%)] px-4 py-10 text-[#fff8ed] sm:px-6 lg:px-8 lg:py-14">
+    <section className="relative isolate min-h-[calc(100vh-120px)] overflow-hidden profile-page px-4 py-10 text-[var(--text-primary)] sm:px-6 lg:px-8 lg:py-14">
       <div className="mx-auto max-w-6xl space-y-8">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
-            <p className="text-[11px] font-semibold uppercase tracking-[0.3em] text-[#d4af37]">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.3em] text-[var(--accent-text)]">
               {user.memberTier || "Private Client"}
             </p>
-            <h1 className="font-display mt-2 text-4xl leading-tight text-[#fffaf0] sm:text-5xl">
+            <h1 className="font-display mt-2 text-4xl leading-tight text-[var(--text-primary)] sm:text-5xl">
               My Profile
             </h1>
-            <p className="mt-2 text-sm text-[#e8d5a3]/70">
+            <p className="mt-2 text-sm text-[var(--text-soft)]/70">
               Member since {joinedDate}
             </p>
           </div>
@@ -167,7 +167,7 @@ export default function Profile() {
           <button
             type="button"
             onClick={handleLogout}
-            className="inline-flex min-h-11 items-center gap-2 rounded-full border border-[#e8d5a3]/25 bg-[#2b1b14]/80 px-5 py-2.5 text-sm font-medium text-[#e8d5a3] transition hover:border-red-300/40 hover:bg-red-950/30 hover:text-red-200 focus-visible:outline-2 focus-visible:outline-[#d4af37]"
+            className="inline-flex min-h-11 items-center gap-2 rounded-full border border-[var(--border-accent)]/25 bg-[var(--card-bg)]/80 px-5 py-2.5 text-sm font-medium text-[var(--text-soft)] transition hover:border-red-300/40 hover:bg-red-950/30 hover:text-red-200 focus-visible:outline-2 focus-visible:outline-[var(--border-accent)]"
           >
             <LogOut aria-hidden="true" size={16} />
             Sign Out
@@ -186,8 +186,8 @@ export default function Profile() {
               onDrop={handleDrop}
               className={`rounded-[26px] border p-6 shadow-[0_25px_70px_rgba(0,0,0,0.35)] backdrop-blur-xl transition sm:p-8 ${
                 isDragging
-                  ? "border-[#d4af37] bg-[#38251b]/90 ring-4 ring-[#d4af37]/15"
-                  : "border-[#e8d5a3]/15 bg-[#2b1b14]/80"
+                  ? "border-[var(--border-accent)] bg-[var(--card-bg)]/90 ring-4 ring-[var(--border-accent)]/15"
+                  : "border-[var(--border-accent)]/15 bg-[var(--card-bg)]/80"
               }`}
             >
               <div className="flex flex-col items-center text-center">
@@ -203,16 +203,16 @@ export default function Profile() {
                     onClick={() => fileInputRef.current?.click()}
                     disabled={isUpdatingPhoto}
                     aria-label="Select profile picture"
-                    className="absolute bottom-1 right-1 flex h-10 w-10 items-center justify-center rounded-full border border-[#24160f] bg-gradient-to-br from-[#e1c15f] to-[#b88b25] text-[#24160d] shadow-lg transition hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e8d5a3] disabled:opacity-60"
+                    className="absolute bottom-1 right-1 flex h-10 w-10 items-center justify-center rounded-full border border-[#24160f] bg-gradient-to-br from-[#e1c15f] to-[#b88b25] text-[var(--text-on-accent)] shadow-lg transition hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--border-accent)] disabled:opacity-60"
                   >
                     <Camera aria-hidden="true" size={18} />
                   </button>
                 </div>
 
-                <h2 className="font-display mt-5 text-2xl text-[#fffaf0] sm:text-3xl">
+                <h2 className="font-display mt-5 text-2xl text-[var(--text-primary)] sm:text-3xl">
                   {user.fullName}
                 </h2>
-                <p className="mt-1 text-sm text-[#e8d5a3]/75">{user.email}</p>
+                <p className="mt-1 text-sm text-[var(--text-soft)]/75">{user.email}</p>
 
                 <input
                   ref={fileInputRef}
@@ -224,13 +224,13 @@ export default function Profile() {
                 />
 
                 {!user.profilePicture && (
-                  <div className="mt-5 flex w-full items-start gap-3 rounded-2xl border border-[#d4af37]/30 bg-[#d4af37]/[0.08] p-4 text-left">
+                  <div className="mt-5 flex w-full items-start gap-3 rounded-2xl border border-[var(--border-accent)]/30 bg-[var(--accent)]/[0.08] p-4 text-left">
                     <Sparkles
                       aria-hidden="true"
                       size={18}
-                      className="mt-0.5 shrink-0 text-[#e8c76a]"
+                      className="mt-0.5 shrink-0 text-[var(--accent-text)]"
                     />
-                    <p className="text-xs leading-5 text-[#f4ead5]">
+                    <p className="text-xs leading-5 text-[var(--text-soft)]">
                       Your profile is active! Select a picture from your device
                       or drop an image here to set your profile picture.
                     </p>
@@ -251,7 +251,7 @@ export default function Profile() {
                     type="button"
                     onClick={() => fileInputRef.current?.click()}
                     disabled={isUpdatingPhoto}
-                    className="inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#b88b25] via-[#e1c15f] to-[#c49a36] px-4 py-2.5 text-xs font-bold uppercase tracking-[0.14em] text-[#24160d] shadow-[0_10px_28px_rgba(212,175,55,0.18)] transition hover:-translate-y-0.5 hover:shadow-[0_14px_34px_rgba(212,175,55,0.28)] disabled:opacity-60"
+                    className="inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#b88b25] via-[#e1c15f] to-[#c49a36] px-4 py-2.5 text-xs font-bold uppercase tracking-[0.14em] text-[var(--text-on-accent)] shadow-[0_10px_28px_rgba(212,175,55,0.18)] transition hover:-translate-y-0.5 hover:shadow-[0_14px_34px_rgba(212,175,55,0.28)] disabled:opacity-60"
                   >
                     <Upload aria-hidden="true" size={15} />
                     {isUpdatingPhoto
@@ -265,7 +265,7 @@ export default function Profile() {
                     <button
                       type="button"
                       onClick={handleRemovePicture}
-                      className="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-xl border border-[#e8d5a3]/20 bg-[#180f0b]/55 px-4 py-2.5 text-xs font-medium text-[#e8d5a3]/80 transition hover:border-red-300/35 hover:bg-red-950/30 hover:text-red-200"
+                      className="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-xl border border-[var(--border-accent)]/20 bg-[var(--input-bg)]/55 px-4 py-2.5 text-xs font-medium text-[var(--text-soft)]/80 transition hover:border-red-300/35 hover:bg-red-950/30 hover:text-red-200"
                     >
                       <Trash2 aria-hidden="true" size={15} />
                       Remove
@@ -273,7 +273,7 @@ export default function Profile() {
                   )}
                 </div>
 
-                <p className="mt-3 text-xs text-[#e8d5a3]/50">
+                <p className="mt-3 text-xs text-[var(--text-soft)]/50">
                   Supports JPG, PNG, WebP, or GIF. Drag &amp; drop an image anywhere on this card.
                 </p>
               </div>
@@ -283,36 +283,36 @@ export default function Profile() {
             <div className="grid grid-cols-2 gap-4">
               <Link
                 to="/wishlist"
-                className="group rounded-2xl border border-[#e8d5a3]/15 bg-[#2b1b14]/75 p-5 transition hover:border-[#d4af37]/45 hover:bg-[#38251b]"
+                className="group rounded-2xl border border-[var(--border-accent)]/15 bg-[var(--card-bg)]/75 p-5 transition hover:border-[var(--border-accent)]/45 hover:bg-[var(--card-bg)]"
               >
-                <div className="flex items-center justify-between text-[#e8c76a]">
+                <div className="flex items-center justify-between text-[var(--accent-text)]">
                   <Heart aria-hidden="true" size={20} />
-                  <span className="text-2xl font-bold tabular-nums text-[#fffaf0]">
+                  <span className="text-2xl font-bold tabular-nums text-[var(--text-primary)]">
                     {wishlist.length}
                   </span>
                 </div>
-                <p className="mt-3 text-sm font-medium text-[#f4ead5]">
+                <p className="mt-3 text-sm font-medium text-[var(--text-soft)]">
                   Wishlist Pieces
                 </p>
-                <p className="mt-0.5 text-xs text-[#e8d5a3]/60 group-hover:text-[#e8c76a]">
+                <p className="mt-0.5 text-xs text-[var(--text-soft)]/60 group-hover:text-[var(--accent-text)]">
                   View saved watches →
                 </p>
               </Link>
 
               <Link
                 to="/cart"
-                className="group rounded-2xl border border-[#e8d5a3]/15 bg-[#2b1b14]/75 p-5 transition hover:border-[#d4af37]/45 hover:bg-[#38251b]"
+                className="group rounded-2xl border border-[var(--border-accent)]/15 bg-[var(--card-bg)]/75 p-5 transition hover:border-[var(--border-accent)]/45 hover:bg-[var(--card-bg)]"
               >
-                <div className="flex items-center justify-between text-[#e8c76a]">
+                <div className="flex items-center justify-between text-[var(--accent-text)]">
                   <ShoppingBag aria-hidden="true" size={20} />
-                  <span className="text-2xl font-bold tabular-nums text-[#fffaf0]">
+                  <span className="text-2xl font-bold tabular-nums text-[var(--text-primary)]">
                     {cartCount}
                   </span>
                 </div>
-                <p className="mt-3 text-sm font-medium text-[#f4ead5]">
+                <p className="mt-3 text-sm font-medium text-[var(--text-soft)]">
                   Shopping Bag
                 </p>
-                <p className="mt-0.5 text-xs text-[#e8d5a3]/60 group-hover:text-[#e8c76a]">
+                <p className="mt-0.5 text-xs text-[var(--text-soft)]/60 group-hover:text-[var(--accent-text)]">
                   ${cartTotal.toLocaleString()} subtotal →
                 </p>
               </Link>
@@ -323,16 +323,16 @@ export default function Profile() {
           <form
             onSubmit={handleSaveProfile}
             noValidate
-            className="rounded-[26px] border border-[#e8d5a3]/15 bg-[#2b1b14]/80 p-6 shadow-[0_25px_70px_rgba(0,0,0,0.35)] backdrop-blur-xl sm:p-8"
+            className="rounded-[26px] border border-[var(--border-accent)]/15 bg-[var(--card-bg)]/80 p-6 shadow-[0_25px_70px_rgba(0,0,0,0.35)] backdrop-blur-xl sm:p-8"
           >
-            <div className="mb-6 border-b border-[#e8d5a3]/10 pb-5">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.26em] text-[#d4af37]">
+            <div className="mb-6 border-b border-[var(--border-accent)]/10 pb-5">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.26em] text-[var(--accent-text)]">
                 Account Information
               </p>
-              <h2 className="font-display mt-2 text-2xl text-[#fffaf0] sm:text-3xl">
+              <h2 className="font-display mt-2 text-2xl text-[var(--text-primary)] sm:text-3xl">
                 Personal Details
               </h2>
-              <p className="mt-1.5 text-sm text-[#e8d5a3]/70">
+              <p className="mt-1.5 text-sm text-[var(--text-soft)]/70">
                 Keep your collector profile and delivery details up to date.
               </p>
             </div>
@@ -341,7 +341,7 @@ export default function Profile() {
               <div>
                 <label
                   htmlFor="profile-name"
-                  className="mb-2 block text-sm font-medium text-[#f4ead5]"
+                  className="mb-2 block text-sm font-medium text-[var(--text-soft)]"
                 >
                   Full name
                 </label>
@@ -349,7 +349,7 @@ export default function Profile() {
                   <UserRound
                     aria-hidden="true"
                     size={18}
-                    className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-[#e8d5a3]/45"
+                    className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-[var(--text-soft)]/45"
                   />
                   <input
                     id="profile-name"
@@ -360,7 +360,7 @@ export default function Profile() {
                       setFormError("");
                     }}
                     placeholder="Your full name"
-                    className="h-12 w-full rounded-xl border border-[#e8d5a3]/20 bg-[#180f0b]/55 pl-11 pr-4 text-sm text-[#fffaf0] outline-none transition placeholder:text-[#e8d5a3]/35 focus:border-[#d4af37]/75 focus:bg-[#180f0b]/75 focus:ring-4 focus:ring-[#d4af37]/10"
+                    className="h-12 w-full rounded-xl border border-[var(--border-accent)]/20 bg-[var(--input-bg)]/55 pl-11 pr-4 text-sm text-[var(--text-primary)] outline-none transition placeholder:text-[var(--text-soft)]/35 focus:border-[var(--border-accent)]/75 focus:bg-[var(--input-bg)]/75 focus:ring-4 focus:ring-[var(--border-accent)]/10"
                   />
                 </div>
               </div>
@@ -368,7 +368,7 @@ export default function Profile() {
               <div>
                 <label
                   htmlFor="profile-email"
-                  className="mb-2 block text-sm font-medium text-[#f4ead5]"
+                  className="mb-2 block text-sm font-medium text-[var(--text-soft)]"
                 >
                   Email address
                 </label>
@@ -376,14 +376,14 @@ export default function Profile() {
                   <Mail
                     aria-hidden="true"
                     size={18}
-                    className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-[#e8d5a3]/35"
+                    className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-[var(--text-soft)]/35"
                   />
                   <input
                     id="profile-email"
                     type="email"
                     value={user.email}
                     disabled
-                    className="h-12 w-full cursor-not-allowed rounded-xl border border-[#e8d5a3]/10 bg-[#180f0b]/35 pl-11 pr-4 text-sm text-[#e8d5a3]/60"
+                    className="h-12 w-full cursor-not-allowed rounded-xl border border-[var(--border-accent)]/10 bg-[var(--input-bg)]/35 pl-11 pr-4 text-sm text-[var(--text-soft)]/60"
                   />
                 </div>
               </div>
@@ -391,7 +391,7 @@ export default function Profile() {
               <div>
                 <label
                   htmlFor="profile-address"
-                  className="mb-2 block text-sm font-medium text-[#f4ead5]"
+                  className="mb-2 block text-sm font-medium text-[var(--text-soft)]"
                 >
                   Preferred delivery address
                 </label>
@@ -399,7 +399,7 @@ export default function Profile() {
                   <MapPin
                     aria-hidden="true"
                     size={18}
-                    className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-[#e8d5a3]/45"
+                    className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-[var(--text-soft)]/45"
                   />
                   <input
                     id="profile-address"
@@ -409,7 +409,7 @@ export default function Profile() {
                       updateDraftField("address", event.target.value)
                     }
                     placeholder="Street, city, postal code"
-                    className="h-12 w-full rounded-xl border border-[#e8d5a3]/20 bg-[#180f0b]/55 pl-11 pr-4 text-sm text-[#fffaf0] outline-none transition placeholder:text-[#e8d5a3]/35 focus:border-[#d4af37]/75 focus:bg-[#180f0b]/75 focus:ring-4 focus:ring-[#d4af37]/10"
+                    className="h-12 w-full rounded-xl border border-[var(--border-accent)]/20 bg-[var(--input-bg)]/55 pl-11 pr-4 text-sm text-[var(--text-primary)] outline-none transition placeholder:text-[var(--text-soft)]/35 focus:border-[var(--border-accent)]/75 focus:bg-[var(--input-bg)]/75 focus:ring-4 focus:ring-[var(--border-accent)]/10"
                   />
                 </div>
               </div>
@@ -417,7 +417,7 @@ export default function Profile() {
               <div>
                 <label
                   htmlFor="profile-bio"
-                  className="mb-2 block text-sm font-medium text-[#f4ead5]"
+                  className="mb-2 block text-sm font-medium text-[var(--text-soft)]"
                 >
                   Collector note / timepiece preference
                 </label>
@@ -429,7 +429,7 @@ export default function Profile() {
                     updateDraftField("bio", event.target.value)
                   }
                   placeholder="e.g., Chronograph enthusiast, automatic dress watches..."
-                  className="w-full resize-none rounded-xl border border-[#e8d5a3]/20 bg-[#180f0b]/55 px-4 py-3 text-sm text-[#fffaf0] outline-none transition placeholder:text-[#e8d5a3]/35 focus:border-[#d4af37]/75 focus:bg-[#180f0b]/75 focus:ring-4 focus:ring-[#d4af37]/10"
+                  className="w-full resize-none rounded-xl border border-[var(--border-accent)]/20 bg-[var(--input-bg)]/55 px-4 py-3 text-sm text-[var(--text-primary)] outline-none transition placeholder:text-[var(--text-soft)]/35 focus:border-[var(--border-accent)]/75 focus:bg-[var(--input-bg)]/75 focus:ring-4 focus:ring-[var(--border-accent)]/10"
                 />
               </div>
             </div>
@@ -446,7 +446,7 @@ export default function Profile() {
             <div className="mt-7 flex flex-wrap items-center justify-between gap-4">
               <Link
                 to="/shop"
-                className="text-sm text-[#e8d5a3] underline decoration-[#d4af37]/45 underline-offset-4 transition hover:text-white"
+                className="text-sm text-[var(--text-soft)] underline decoration-[var(--border-accent)]/45 underline-offset-4 transition hover:text-white"
               >
                 Browse Collection →
               </Link>
@@ -454,7 +454,7 @@ export default function Profile() {
               <button
                 type="submit"
                 disabled={isSaving}
-                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#b88b25] via-[#e1c15f] to-[#c49a36] px-6 py-3 text-sm font-bold tracking-[0.12em] text-[#24160d] shadow-[0_10px_28px_rgba(212,175,55,0.18)] transition hover:-translate-y-0.5 hover:shadow-[0_14px_34px_rgba(212,175,55,0.28)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e8d5a3] disabled:opacity-70"
+                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#b88b25] via-[#e1c15f] to-[#c49a36] px-6 py-3 text-sm font-bold tracking-[0.12em] text-[var(--text-on-accent)] shadow-[0_10px_28px_rgba(212,175,55,0.18)] transition hover:-translate-y-0.5 hover:shadow-[0_14px_34px_rgba(212,175,55,0.28)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--border-accent)] disabled:opacity-70"
               >
                 <Check aria-hidden="true" size={16} />
                 {isSaving ? "SAVING..." : "SAVE PROFILE"}

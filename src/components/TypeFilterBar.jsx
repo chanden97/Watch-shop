@@ -9,10 +9,10 @@ export default function TypeFilterBar({
     <div className="mb-8">
       <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#d4af37]">
+          <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[var(--accent-text)]">
             Categories
           </p>
-          <h2 className="font-display mt-1 text-2xl text-[#fff8ed]">
+          <h2 className="font-display mt-1 text-2xl text-[var(--text-primary)]">
             Watch Types
           </h2>
         </div>
@@ -27,18 +27,18 @@ export default function TypeFilterBar({
           type="button"
           onClick={() => onSelectType("All")}
           aria-pressed={selectedType === "All"}
-          className={`inline-flex items-center gap-2 rounded-full border px-4 py-2 text-sm font-medium transition duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#d4af37] ${
+          className={`inline-flex items-center gap-2 rounded-full border px-4 py-2 text-sm font-medium transition duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--border-accent)] ${
             selectedType === "All"
-              ? "border-[#d4af37] bg-[#d4af37] font-semibold text-[#24160f]"
-              : "border-[#d4af37]/25 bg-[#38251b] text-[#e8d5a3] hover:border-[#d4af37]/55 hover:text-[#fff8ed]"
+              ? "border-[var(--border-accent)] bg-[var(--accent)] font-semibold text-[var(--text-on-accent)]"
+              : "border-[var(--border-accent)]/25 bg-[var(--card-bg)] text-[var(--text-soft)] hover:border-[var(--border-accent)]/55 hover:text-[var(--text-primary)]"
           }`}
         >
           <span>All Types</span>
           <span
             className={`rounded-full px-2 py-0.5 text-xs ${
               selectedType === "All"
-                ? "bg-[#24160f]/15 text-[#24160f]"
-                : "bg-[#24160f] text-[#c4b08e]"
+                ? "bg-[var(--section-bg)]/15 text-[var(--text-on-accent)]"
+                : "bg-[var(--section-bg)] text-[var(--text-secondary)]"
             }`}
           >
             {totalCount}
@@ -55,18 +55,18 @@ export default function TypeFilterBar({
               type="button"
               onClick={() => onSelectType(isActive ? "All" : category.name)}
               aria-pressed={isActive}
-              className={`inline-flex items-center gap-2 rounded-full border px-4 py-2 text-sm font-medium transition duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#d4af37] ${
+              className={`inline-flex items-center gap-2 rounded-full border px-4 py-2 text-sm font-medium transition duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--border-accent)] ${
                 isActive
-                  ? "border-[#d4af37] bg-[#d4af37] font-semibold text-[#24160f]"
-                  : "border-[#d4af37]/25 bg-[#38251b] text-[#e8d5a3] hover:border-[#d4af37]/55 hover:text-[#fff8ed]"
+                  ? "border-[var(--border-accent)] bg-[var(--accent)] font-semibold text-[var(--text-on-accent)]"
+                  : "border-[var(--border-accent)]/25 bg-[var(--card-bg)] text-[var(--text-soft)] hover:border-[var(--border-accent)]/55 hover:text-[var(--text-primary)]"
               }`}
             >
               <span>{category.name}</span>
               <span
                 className={`rounded-full px-2 py-0.5 text-xs ${
                   isActive
-                    ? "bg-[#24160f]/15 text-[#24160f]"
-                    : "bg-[#24160f] text-[#c4b08e]"
+                    ? "bg-[var(--section-bg)]/15 text-[var(--text-on-accent)]"
+                    : "bg-[var(--section-bg)] text-[var(--text-secondary)]"
                 }`}
               >
                 {count}

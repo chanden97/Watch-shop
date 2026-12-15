@@ -44,7 +44,7 @@ function FormField({ id, label, icon: Icon, error, children }) {
     <div>
       <label
         htmlFor={id}
-        className="mb-2 block text-sm font-medium text-[#f4ead5]"
+        className="mb-2 block text-sm font-medium text-[var(--text-soft)]"
       >
         {label}
       </label>
@@ -53,7 +53,7 @@ function FormField({ id, label, icon: Icon, error, children }) {
           aria-hidden="true"
           size={18}
           strokeWidth={1.6}
-          className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-[#e8d5a3]/45 transition-colors group-focus-within:text-[#d4af37]"
+          className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-[var(--text-soft)]/45 transition-colors group-focus-within:text-[var(--accent-text)]"
         />
         {children}
       </div>
@@ -87,14 +87,14 @@ function PasswordInput({
         placeholder="At least 8 characters"
         aria-invalid={Boolean(error)}
         aria-describedby={error ? `${id}-error` : undefined}
-        className="w-full rounded-xl border border-[#e8d5a3]/20 bg-[#180f0b]/55 py-3.5 pl-11 pr-12 text-sm text-[#fffaf0] outline-none transition duration-200 placeholder:text-[#e8d5a3]/35 hover:border-[#e8d5a3]/35 focus:border-[#d4af37]/75 focus:bg-[#180f0b]/75 focus:ring-4 focus:ring-[#d4af37]/10"
+        className="w-full rounded-xl border border-[var(--border-accent)]/20 bg-[var(--input-bg)]/55 py-3.5 pl-11 pr-12 text-sm text-[var(--text-primary)] outline-none transition duration-200 placeholder:text-[var(--text-soft)]/35 hover:border-[var(--border-accent)]/35 focus:border-[var(--border-accent)]/75 focus:bg-[var(--input-bg)]/75 focus:ring-4 focus:ring-[var(--border-accent)]/10"
       />
       <button
         type="button"
         onClick={onToggle}
         aria-label={visible ? `Hide ${label.toLowerCase()}` : `Show ${label.toLowerCase()}`}
         aria-pressed={visible}
-        className="absolute right-3 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-lg text-[#e8d5a3]/55 transition hover:bg-white/5 hover:text-[#e8d5a3] focus-visible:outline-2 focus-visible:outline-[#d4af37]"
+        className="absolute right-3 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-lg text-[var(--text-soft)]/55 transition hover:bg-white/5 hover:text-[var(--text-soft)] focus-visible:outline-2 focus-visible:outline-[var(--border-accent)]"
       >
         {visible ? (
           <EyeOff aria-hidden="true" size={18} />
@@ -206,15 +206,15 @@ export default function Register() {
   };
 
   const textInputClass =
-    "w-full rounded-xl border border-[#e8d5a3]/20 bg-[#180f0b]/55 py-3.5 pl-11 pr-4 text-sm text-[#fffaf0] outline-none transition duration-200 placeholder:text-[#e8d5a3]/35 hover:border-[#e8d5a3]/35 focus:border-[#d4af37]/75 focus:bg-[#180f0b]/75 focus:ring-4 focus:ring-[#d4af37]/10";
+    "w-full rounded-xl border border-[var(--border-accent)]/20 bg-[var(--input-bg)]/55 py-3.5 pl-11 pr-4 text-sm text-[var(--text-primary)] outline-none transition duration-200 placeholder:text-[var(--text-soft)]/35 hover:border-[var(--border-accent)]/35 focus:border-[var(--border-accent)]/75 focus:bg-[var(--input-bg)]/75 focus:ring-4 focus:ring-[var(--border-accent)]/10";
 
   return (
-    <section className="relative isolate flex min-h-[calc(100vh-120px)] items-center justify-center overflow-hidden bg-[radial-gradient(ellipse_at_18%_20%,rgba(212,175,55,0.12),transparent_32%),radial-gradient(ellipse_at_85%_85%,rgba(93,56,35,0.42),transparent_38%),linear-gradient(135deg,#1b100c_0%,#2b1b14_48%,#180f0b_100%)] px-4 py-10 sm:px-6 lg:py-14">
-      <div className="pointer-events-none absolute -left-28 top-16 h-72 w-72 rounded-full bg-[#d4af37]/[0.06] blur-3xl" />
+    <section className="relative isolate flex min-h-[calc(100vh-120px)] items-center justify-center overflow-hidden auth-page px-4 py-10 sm:px-6 lg:py-14">
+      <div className="pointer-events-none absolute -left-28 top-16 h-72 w-72 rounded-full bg-[var(--accent)]/[0.06] blur-3xl" />
       <div className="pointer-events-none absolute -bottom-36 right-0 h-96 w-96 rounded-full bg-[#9a6a39]/[0.10] blur-3xl" />
 
-      <div className="relative grid w-full max-w-6xl overflow-hidden rounded-[28px] border border-[#e8d5a3]/15 bg-[#2b1b14]/75 shadow-[0_35px_100px_rgba(0,0,0,0.5)] backdrop-blur-xl lg:grid-cols-[1.05fr_0.95fr]">
-        <div className="relative hidden min-h-64 overflow-hidden bg-[#21150f] sm:min-h-80 lg:block lg:min-h-full">
+      <div className="relative grid w-full max-w-6xl overflow-hidden rounded-[28px] border border-[var(--border-accent)]/15 bg-[var(--card-bg)]/75 shadow-[0_35px_100px_rgba(0,0,0,0.5)] backdrop-blur-xl lg:grid-cols-[1.05fr_0.95fr]">
+        <div className="auth-visual relative hidden min-h-64 overflow-hidden bg-[var(--section-bg)] sm:min-h-80 lg:block lg:min-h-full">
           <img
             src={watchImage}
             alt="Luxury timepiece from the WATCHLY collection"
@@ -228,7 +228,7 @@ export default function Register() {
             aria-label="WATCHLY home"
             className="absolute left-7 top-7 inline-flex items-center gap-3 sm:left-9 sm:top-9"
           >
-            <span className="flex h-9 w-9 items-center justify-center rounded-full border border-[#d4af37]/60 text-sm text-[#e8d5a3]">
+            <span className="flex h-9 w-9 items-center justify-center rounded-full border border-[var(--border-accent)]/60 text-sm text-[var(--text-soft)]">
               W
             </span>
             <span className="text-sm font-semibold tracking-[0.3em] text-white">
@@ -237,14 +237,14 @@ export default function Register() {
           </Link>
 
           <div className="absolute bottom-8 left-7 right-7 sm:bottom-10 sm:left-9 sm:right-9">
-            <p className="text-[10px] font-medium uppercase tracking-[0.32em] text-[#e8d5a3]">
+            <p className="text-[10px] font-medium uppercase tracking-[0.32em] text-[var(--text-soft)]">
               A timeless collection
             </p>
             <h1 className="font-display mt-4 max-w-md text-3xl leading-tight text-white sm:text-4xl lg:text-5xl">
               Begin your story with WATCHLY.
             </h1>
             <div className="mt-6 flex items-center gap-3 text-xs tracking-[0.14em] text-white/65">
-              <span className="h-px w-10 bg-[#d4af37]/80" />
+              <span className="h-px w-10 bg-[var(--accent)]/80" />
               TIMELESS DESIGN. LASTING IMPRESSION.
             </div>
           </div>
@@ -253,19 +253,19 @@ export default function Register() {
         <div className="flex items-center justify-center px-5 py-10 sm:px-10 sm:py-12 lg:px-12 xl:px-14">
           <form onSubmit={handleSubmit} noValidate className="w-full max-w-md">
             <div className="mb-7">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.3em] text-[#d4af37]">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.3em] text-[var(--accent-text)]">
                 Become a member
               </p>
-              <h2 className="font-display mt-3 text-4xl text-[#fffaf0] sm:text-[2.75rem]">
+              <h2 className="font-display mt-3 text-4xl text-[var(--text-primary)] sm:text-[2.75rem]">
                 Create Account
               </h2>
-              <p className="mt-2 text-sm leading-6 text-[#e8d5a3]/70">
+              <p className="mt-2 text-sm leading-6 text-[var(--text-soft)]/70">
                 Join WATCHLY and discover your next signature piece.
               </p>
             </div>
 
             <div className="space-y-4">
-              <div className="flex items-center gap-4 rounded-2xl border border-[#e8d5a3]/15 bg-[#180f0b]/45 p-3.5">
+              <div className="flex items-center gap-4 rounded-2xl border border-[var(--border-accent)]/15 bg-[var(--input-bg)]/45 p-3.5">
                 <UserAvatar
                   src={profilePicture}
                   name={form.fullName}
@@ -273,10 +273,10 @@ export default function Register() {
                   sizeClass="h-14 w-14 text-base"
                 />
                 <div className="min-w-0 flex-1">
-                  <p className="text-sm font-medium text-[#f4ead5]">
+                  <p className="text-sm font-medium text-[var(--text-soft)]">
                     Profile picture (optional)
                   </p>
-                  <p className="mt-0.5 text-xs text-[#e8d5a3]/60">
+                  <p className="mt-0.5 text-xs text-[var(--text-soft)]/60">
                     JPG, PNG, or WebP. You can change it anytime.
                   </p>
                   {pictureError && (
@@ -295,7 +295,7 @@ export default function Register() {
                   <button
                     type="button"
                     onClick={() => fileInputRef.current?.click()}
-                    className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-[#d4af37]/45 bg-[#d4af37]/10 px-3 text-xs font-medium text-[#e8d5a3] transition hover:bg-[#d4af37]/20 hover:text-white"
+                    className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-[var(--border-accent)]/45 bg-[var(--accent)]/10 px-3 text-xs font-medium text-[var(--text-soft)] transition hover:bg-[var(--accent)]/20 hover:text-white"
                   >
                     <Camera aria-hidden="true" size={14} />
                     {profilePicture ? "Change" : "Select"}
@@ -305,7 +305,7 @@ export default function Register() {
                       type="button"
                       onClick={() => setProfilePicture("")}
                       aria-label="Remove selected picture"
-                      className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-white/10 text-[#e8d5a3]/65 transition hover:border-red-300/30 hover:bg-red-950/30 hover:text-red-200"
+                      className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-white/10 text-[var(--text-soft)]/65 transition hover:border-red-300/30 hover:bg-red-950/30 hover:text-red-200"
                     >
                       <Trash2 aria-hidden="true" size={14} />
                     </button>
@@ -384,7 +384,7 @@ export default function Register() {
                         passwordStrength === "weak"
                           ? "bg-[#c66d58]"
                           : passwordStrength === "medium"
-                            ? "bg-[#d4af37]"
+                            ? "bg-[var(--accent)]"
                             : "bg-[#8da77a]";
 
                       return (
@@ -397,7 +397,7 @@ export default function Register() {
                       );
                     })}
                   </div>
-                  <p className="mt-1.5 text-xs capitalize text-[#e8d5a3]/60">
+                  <p className="mt-1.5 text-xs capitalize text-[var(--text-soft)]/60">
                     Password strength:{" "}
                     <span
                       className={
@@ -405,7 +405,7 @@ export default function Register() {
                           ? "text-[#e7a18e]"
                           : passwordStrength === "strong"
                             ? "text-[#b8d2a3]"
-                            : "text-[#e8d5a3]"
+                            : "text-[var(--text-soft)]"
                       }
                     >
                       {passwordStrength}
@@ -429,7 +429,7 @@ export default function Register() {
             </div>
 
             <div className="mt-5">
-              <label className="flex cursor-pointer items-start gap-2.5 text-sm leading-5 text-[#e8d5a3]/75">
+              <label className="flex cursor-pointer items-start gap-2.5 text-sm leading-5 text-[var(--text-soft)]/75">
                 <input
                   type="checkbox"
                   checked={form.acceptedTerms}
@@ -440,11 +440,11 @@ export default function Register() {
                   aria-describedby={
                     errors.acceptedTerms ? "register-terms-error" : undefined
                   }
-                  className="mt-0.5 h-4 w-4 shrink-0 accent-[#d4af37]"
+                  className="mt-0.5 h-4 w-4 shrink-0 accent-[var(--accent)]"
                 />
                 <span>
-                  I agree to the <span className="text-[#e8d5a3]">Terms &amp; Conditions</span> and{" "}
-                  <span className="text-[#e8d5a3]">Privacy Policy</span>.
+                  I agree to the <span className="text-[var(--text-soft)]">Terms &amp; Conditions</span> and{" "}
+                  <span className="text-[var(--text-soft)]">Privacy Policy</span>.
                 </span>
               </label>
               {errors.acceptedTerms && (
@@ -463,7 +463,7 @@ export default function Register() {
                 className={`mt-5 rounded-xl border px-4 py-3 text-sm leading-5 ${
                   notification.type === "error"
                     ? "border-red-300/20 bg-red-950/30 text-red-200"
-                    : "border-[#d4af37]/20 bg-[#d4af37]/[0.08] text-[#e8d5a3]"
+                    : "border-[var(--border-accent)]/20 bg-[var(--accent)]/[0.08] text-[var(--text-soft)]"
                 }`}
               >
                 {notification.message}
@@ -473,7 +473,7 @@ export default function Register() {
             <button
               type="submit"
               disabled={isSubmitting}
-              className="mt-7 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#b88b25] via-[#e1c15f] to-[#c49a36] px-5 py-3.5 text-sm font-bold tracking-[0.15em] text-[#24160d] shadow-[0_10px_30px_rgba(212,175,55,0.18)] transition duration-200 hover:-translate-y-0.5 hover:shadow-[0_14px_36px_rgba(212,175,55,0.28)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#e8d5a3] disabled:cursor-wait disabled:opacity-70"
+              className="mt-7 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#b88b25] via-[#e1c15f] to-[#c49a36] px-5 py-3.5 text-sm font-bold tracking-[0.15em] text-[var(--text-on-accent)] shadow-[0_10px_30px_rgba(212,175,55,0.18)] transition duration-200 hover:-translate-y-0.5 hover:shadow-[0_14px_36px_rgba(212,175,55,0.28)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--border-accent)] disabled:cursor-wait disabled:opacity-70"
             >
               {isSubmitting ? (
                 <>
@@ -485,11 +485,11 @@ export default function Register() {
               )}
             </button>
 
-            <p className="mt-7 text-center text-sm text-[#e8d5a3]/65">
+            <p className="mt-7 text-center text-sm text-[var(--text-soft)]/65">
               Already have an account?{" "}
               <Link
                 to="/login"
-                className="font-semibold text-[#e8d5a3] underline decoration-[#d4af37]/50 underline-offset-4 transition hover:text-white"
+                className="font-semibold text-[var(--text-soft)] underline decoration-[var(--border-accent)]/50 underline-offset-4 transition hover:text-white"
               >
                 Sign In
               </Link>

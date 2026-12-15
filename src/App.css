@@ -5,16 +5,16 @@
 
 .hero-section {
   background:
-    radial-gradient(ellipse at 76% 32%, rgba(212, 175, 55, 0.11), transparent 28%),
-    linear-gradient(120deg, #24160f 0%, #2b1b14 58%, #24160f 100%);
+    radial-gradient(ellipse at 76% 32%, rgba(212, 175, 87, 0.11), transparent 28%),
+    linear-gradient(120deg, var(--page-bg) 0%, var(--section-bg) 58%, var(--page-bg) 100%);
 }
 
 .store-section {
-  background: #24160f;
+  background: var(--page-bg);
 }
 
 .store-section-alt {
-  background: #2b1b14;
+  background: var(--section-bg);
 }
 
 .section-header {
@@ -23,7 +23,7 @@
 
 .eyebrow {
   margin-bottom: 0.75rem;
-  color: #d4af37;
+  color: var(--accent);
   font-size: 0.72rem;
   letter-spacing: 0.28em;
   text-transform: uppercase;
@@ -34,7 +34,7 @@
   font-size: clamp(2rem, 3vw, 3rem);
   line-height: 1.1;
   letter-spacing: -0.05em;
-  color: #fff8ed;
+  color: var(--text-primary);
   font-weight: 800;
 }
 
@@ -51,8 +51,8 @@
 }
 
 .feature-item {
-  background: #38251b;
-  border: 1px solid rgba(212, 175, 55, 0.18);
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
   border-radius: 24px;
   padding: 1.5rem;
   box-shadow: 0 14px 35px rgba(0, 0, 0, 0.14);
@@ -62,19 +62,19 @@
   display: block;
   margin-bottom: 0.35rem;
   font-size: 1rem;
-  color: #fff8ed;
+  color: var(--text-primary);
 }
 
 .feature-item span {
   display: block;
-  color: #c4b08e;
+  color: var(--text-secondary);
   line-height: 1.6;
 }
 
 .feature-icon {
   display: inline-flex;
   margin-bottom: 1rem;
-  color: #e8c76a;
+  color: var(--accent);
 }
 
 .category-card {
@@ -82,14 +82,14 @@
   height: 14rem;
   overflow: hidden;
   border-radius: 24px;
-  border: 1px solid rgba(212, 175, 55, 0.2);
+  border: 1px solid var(--card-border);
   box-shadow: 0 18px 40px rgba(0, 0, 0, 0.2);
   transition: border-color 0.25s ease, box-shadow 0.25s ease;
 }
 
 .category-card:hover {
-  border-color: rgba(212, 175, 55, 0.55);
-  box-shadow: 0 18px 45px rgba(0, 0, 0, 0.28), 0 0 22px rgba(212, 175, 55, 0.08);
+  border-color: var(--border-accent);
+  box-shadow: 0 18px 45px rgba(0, 0, 0, 0.28), 0 0 22px color-mix(in srgb, var(--accent) 8%, transparent);
 }
 
 .category-card img {
@@ -116,7 +116,7 @@
 .category-card h3 {
   font-size: 1.1rem;
   font-weight: 700;
-  color: #fff8ed;
+  color: #ffffff;
 }
 
 @media (max-width: 768px) {

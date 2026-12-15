@@ -50,7 +50,7 @@ export default function WatchCard({ watch }) {
 
   return (
     <div className="watch-card group">
-      <div className="relative overflow-hidden bg-[#463124]">
+      <div className="relative overflow-hidden bg-[var(--card-bg)]">
         <img
           src={watch.image}
           alt={watch.name}
@@ -71,29 +71,29 @@ export default function WatchCard({ watch }) {
       </div>
 
       <div className="p-5">
-        <p className="text-xs font-medium uppercase tracking-[0.18em] text-[#c4b08e]">
+        <p className="text-xs font-medium uppercase tracking-[0.18em] text-[var(--text-secondary)]">
           {watch.brand}
         </p>
 
         <Link to={`/product/${watch.id}`}>
-          <h3 className="mt-2 text-lg font-medium text-[#fff8ed] transition group-hover:text-[#e8c76a]">
+          <h3 className="mt-2 text-lg font-medium text-[var(--text-primary)] transition group-hover:text-[var(--accent-text)]">
             {watch.name}
           </h3>
         </Link>
 
         <div className="mt-4 flex items-center justify-between">
-          <span className="text-xl font-bold text-[#e8c76a]">
+          <span className="text-xl font-bold text-[var(--accent-text)]">
             ${watch.price.toLocaleString()}
           </span>
 
-          <span className="rounded-full border border-[#d4af37]/20 bg-[#24160f] px-2.5 py-1 text-sm font-medium text-[#f1dfaf]">
-            <span className="text-[#d4af37]">★</span> {watch.rating}
+          <span className="rounded-full border border-[var(--border-accent)]/20 bg-[var(--section-bg)] px-2.5 py-1 text-sm font-medium text-[var(--text-soft)]">
+            <span className="text-[var(--accent-text)]">★</span> {watch.rating}
           </span>
         </div>
 
         <button
           onClick={handleAddToCart}
-          className="mt-5 w-full rounded-full bg-[#d4af37] px-4 py-3 text-sm font-semibold text-[#24160f] transition duration-200 hover:bg-[#e8c76a] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#f1dfaf]"
+          className="mt-5 w-full rounded-full bg-[var(--accent)] px-4 py-3 text-sm font-semibold text-[var(--text-on-accent)] transition duration-200 hover:bg-[var(--accent)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-text)]"
         >
           Add to Cart
         </button>
