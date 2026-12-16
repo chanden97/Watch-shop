@@ -47,6 +47,10 @@ export function ShopProvider({ children }) {
     );
   };
 
+  const clearCart = () => {
+    setCart([]);
+  };
+
   const increaseQuantity = (id) => {
     setCart((current) =>
       current.map((item) =>
@@ -119,6 +123,7 @@ export function ShopProvider({ children }) {
         cartTotal,
         addToCart,
         removeFromCart,
+        clearCart,
         increaseQuantity,
         decreaseQuantity,
         toggleWishlist,
